@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">DiPartner</string>
+    <string name="accessibility_service_description">Служба специальных возможностей для открытия экрана недавних приложений</string>
+</resources>

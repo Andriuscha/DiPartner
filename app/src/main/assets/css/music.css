@@ -1,0 +1,222 @@
+/* Виджет музыки */
+.music-component {
+    position: absolute;
+    left: 50px;
+    top: 300px; /* изменено с 250px на 270px, чтобы освободить место под верхнюю панель */
+    /* подберите под реальную раскладку */
+    width: 230px;
+    background-color: rgba(255, 255, 255, 0.29);
+    border-radius: 10px;
+    background-size: 100% 100%;
+    padding: 20px;
+    pointer-events: auto; /* снова включаем события указателя */
+    /* Добавляем тень */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /* Добавляем рамку */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Название трека */
+.music-name {
+    width: 100%;
+    font-size: 12px;
+    font-weight: bold;
+    color: #FFFFFF;
+    padding: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Бегущая строка для длинного текста */
+.music-name.marquee {
+    display: inline-block;
+    animation: scroll-text 15s linear infinite;
+}
+
+/* Анимация бегущей строки */
+@keyframes scroll-text {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Пауза анимации при наведении */
+.music-name:hover {
+    animation-play-state: paused;
+}
+
+
+/* Эффект ритма */
+.music-rhythm {
+    width: 100%;
+    height: 80px; /* увеличена высота для более заметного эффекта */
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    pointer-events: none;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    contain: layout style paint; /* оптимизация CSS Containment */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    /* Растягиваем на всю ширину экрана */
+    width: 100vw;
+    /* Дополнительные стили для корректного отображения */
+    min-width: 100%;
+    /* Размытие фона */
+    backdrop-filter: blur(1px);
+    /* Эффект рамки */
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rhythm-bar {
+    width: 4px; /* увеличена ширина для лучшего эффекта */
+    height: 4px; /* увеличена высота по умолчанию */
+    background: linear-gradient(to top, #FF6B6B, #FF0000);
+    margin: 0 1px; /* небольшой отступ */
+    flex-shrink: 0;
+    will-change: transform;
+    box-shadow: 0 0 4px rgba(255, 107, 107, 0.8);
+    opacity: 0.9;
+    position: absolute;
+    bottom: 0;
+    transform-origin: bottom;
+    transition: transform 0.05s ease-out, opacity 0.2s ease-out, box-shadow 0.2s ease-out; /* больше эффектов перехода */
+    contain: layout style; /* оптимизация CSS Containment */
+    /* Аппаратное ускорение */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    border-radius: 2px 2px 0 0; /* скругление углов */
+    /* Эффект свечения */
+    filter: blur(0.5px);
+    /* Чтобы полоса ритма отображалась правильно */
+    min-height: 0px;
+    /* 3D-преобразования */
+    transform-style: preserve-3d;
+    /* Добавляем тень */
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Панель управления музыкой */
+.music-control {
+    width: 190px;
+    height: 35px;
+    margin-top: 10px;
+    background-color: #ffffff36;
+    border-radius: 8px;
+    background-size: 100% 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Эффект волны прогресса */
+.music-control::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.music-control.playing::before {
+    left: 100%;
+}
+
+.control-button {
+    width: 25px;
+    height: 25px;
+    margin: 0 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    outline: none; /* убираем рамку фокуса */
+    -webkit-tap-highlight-color: transparent; /* убираем подсветку нажатия на мобильных */
+    -webkit-focus-ring-color: transparent; /* убираем фокус-кольцо WebKit */
+    box-shadow: none; /* без тени */
+}
+
+.control-button:focus {
+    outline: none; /* убираем рамку фокуса */
+    box-shadow: none; /* без тени */
+    border: none; /* без рамки */
+}
+
+.control-button:active {
+    transform: scale(0.9);
+    outline: none; /* убираем рамку активного состояния */
+    box-shadow: none; /* без тени */
+    border: none; /* без рамки */
+}
+
+.progress-bar {
+    width: 50px;
+    height: 4px;
+    background-color: #cccccc;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background-color: #FFFFFF;
+    border-radius: 2px;
+    width: 30%;
+    /* прогресс 30% */
+}
+
+/* Стиль заполненной части полосы прогресса */
+.progress-filled {
+    height: 100%;
+    background-color: #FFFFFF;
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.1s ease;
+    position: relative;
+}
+
+/* Ключевые кадры зацикленной анимации */
+@keyframes progressLoop {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* Класс зацикленной полосы прогресса */
+.progress-bar.looping {
+    background-color: #cccccc;
+}
+
+.progress-bar.looping .progress-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40%;
+    height: 100%;
+    background-color: #FFFFFF;
+    animation: progressLoop 1s linear infinite;
+    border-radius: 2px;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.6);
+}
+
+/* Стиль обычной полосы прогресса */
+.progress-bar:not(.looping) .progress-filled {
+    position: relative;
+    transition: width 0.1s ease;
+}

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рабочий стол</title>
+    <link rel="stylesheet" href="css/music.css">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="js/toast.js"></script>
+    <script src="js/datetime.js"></script>
+    <script src="js/wallpaper.js"></script>
+    <script src="js/wallpaper-swipe-bootstrap.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/music.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/index.js"></script>
+</head>
+
+<body>
+    <!-- Главный фоновый контейнер -->
+    <div class="background-container">
+        <!-- Главное фоновое изображение -->
+        <div class="background-image"></div>
+        <!-- Слой предпросмотра обоев -->
+        <div class="wallpaper-preview" id="wallpaperPreview"></div>
+    </div>
+
+    <!-- Главный контейнер -->
+    <div class="main-container">
+        <!-- Верхняя строка состояния -->
+        <div class="top-status-bar">
+            <!-- Время слева -->
+            <div class="top-left-time">
+
+            </div>
+
+            <!-- Информация справа -->
+            <div class="top-right-info">
+                <div id="bluetoothIcon" class="bluetooth-status-icon"
+                    style="background-image: url('images/lanya.png');"></div>
+                <div id="wifiIcon" class="network-status-icon"
+                    style="background-image: url('images/wifi.png');"></div>
+            </div>
+        </div>
+
+        <!-- Левая часть -->
+        <div class="layout-left">
+            <!-- Время -->
+            <div class="time-text" id="timeDisplay">23:59:59</div>
+
+            <!-- Дата -->
+            <div class="date-text" id="dateDisplay">21.04.2001, четверг</div>
+
+            <!-- Лунный календарь -->
+            <div class="lunar-calendar-text" id="lunarDisplay" style="display:none"></div>
+        </div>
+        <!-- Нижние карточки -->
+        <div class="card-view">
+            <div class="widgets-container">
+                <div class="horizontal-scroll">
+                    <!-- Виджет карты -->
+                    <div class="widget-group">
+                        <div class="widget map-widget">
+                            <div class="map-icon"
+                                style="background-image: url('images/nav_map.png');"></div>
+
+                            <div class="nav-button" id="goHomeBtn" data-configurable="true">
+                                <div class="nav-icon"
+                                    style="background-image: url('images/nav_map_go_home.png');">
+                                </div>
+                                <div class="nav-text">Домой</div>
+                            </div>
+
+                            <div class="nav-button" id="goCompanyBtn" data-configurable="true">
+                                <div class="nav-icon"
+                                    style="background-image: url('images/nav_map_go_company.png');">
+                                </div>
+                                <div class="nav-text">Работа</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Виджет музыки -->
+                    <div class="widget-group">
+                        <div class="widget music-widget">
+                            <div class="music-player">
+                                <!-- Виниловая пластинка слева -->
+                                <div class="vinyl-record-container">
+                                    <div class="vinyl-record" id="vinylRecord">
+                                        <div class="vinyl-center"></div>
+                                        <div class="vinyl-dot"></div>
+                                    </div>
+                                    <!-- Игла -->
+                                    <div class="tonearm" id="tonearm"></div>
+                                </div>
+
+                                <!-- Блок управления справа -->
+                                <div class="controls">
+                                    <!-- Название трека -->
+                                    <div class="music-header">
+                                        <span id="current-song-name" class="music-name">Тишина... музыка ждёт</span>
+                                    </div>
+
+                                    <!-- Полоса прогресса -->
+                                    <div class="music-progress-container">
+                                        <span class="music-current-time">00:00</span>
+                                        <div class="music-progress-bar">
+                                            <div class="music-progress-filled"></div>
+                                        </div>
+                                        <span class="music-total-time">00:00</span>
+                                    </div>
+
+                                    <!-- Кнопки управления -->
+                                    <div class="control-buttons">
+                                        <button class="btn-prev" id="prev-btn"><img src="images/nav_music_next0.png"
+                                                alt="Предыдущий трек"></button>
+                                        <button class="btn-play" id="play-pause-btn"><img
+                                                src="images/nav_music_play.png" alt="Играть"></button>
+                                        <button class="btn-next" id="next-btn"><img src="images/nav_music_next1.png"
+                                                alt="Следующий трек"></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Виджет быстрого запуска -->
+                    <div class="widget-group">
+                        <div class="widget quick-apps-widget">
+                            <div class="quick-apps-container" id="quickAppsContainer">
+                                <!-- Приложения быстрого запуска создаются через JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Виджет давления в шинах -->
+                    <div class="widget-group">
+                        <div class="widget car-widget">
+                            <div class="car-image"
+                                style="background-image: url('images/nav_car.png');"></div>
+                            <div class="tire-pressure front-left">240kPa</div>
+                            <div class="tire-pressure front-right">240kPa</div>
+                            <div class="tire-pressure rear-left">240kPa</div>
+                            <div class="tire-pressure rear-right">240kPa</div>
+                        </div>
+                    </div>
+
+                    <!-- Виджет погоды -->
+                    <div class="widget-group">
+                        <div class="widget weather-widget">
+                            <div class="weather-icon"></div>
+
+                            <div class="weather-info">
+                                <div class="temperature"></div>
+                            </div>
+
+                            <div class="weather-info">
+                                <div class="condition"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Нижняя панель -->
+        <div class="status-bar">
+            <!-- Кнопки слева -->
+            <div class="left-buttons">
+                <button class="control-icon" id="appsBtn"
+                    style="background-image: url('images/nav_apps.png'); width: 25px; height: 25px; background-color: transparent;border: none;"></button>
+                <button class="control-icon" id="tasksBtn"
+                    style="background-image: url('images/nav_tasks.png'); width: 25px; height: 25px; margin-left: 20px; background-color: transparent;border: none;"></button>
+            </div>
+
+            <!-- Центральная группа управления -->
+            <div class="center-controls">
+                <div class="ac-control rotate-animation" id="acControl"
+                    style="background-image: url('images/nav_air.png');"></div>
+                <div class="ac-control" id="acMinus"
+                    style="background-image: url('images/nav_minus.png');"></div>
+                <div class="air-text">22°</div>
+                <div class="ac-control" id="acPlus"
+                    style="background-image: url('images/nav_add.png');"></div>
+                <div class="ac-control" id="acArrow1"
+                    style="background-image: url('images/nav_arrow1.png');"></div>
+
+                <div class="wind-display">
+                    <div class="wind-background"
+                        style="background-image: url('images/nav_air.png');"></div>
+                    <div class="wind-level"
+                        style="background-image: url('images/wind_level_06.png');"></div>
+                </div>
+
+                <div class="ac-control" id="acArrow2"
+                    style="background-image: url('images/nav_arrow2.png');"></div>
+                <div class="ac-control" id="acWindMinus"
+                    style="background-image: url('images/nav_minus.png');"></div>
+                <div class="air-text">22°</div>
+                <div class="ac-control" id="acWindPlus"
+                    style="background-image: url('images/nav_add.png');"></div>
+                <div class="ac-hcs" id="acHcs"
+                    style="background-image: url('images/nav_ac_hcs.png');"></div>
+            </div>
+
+            <!-- Кнопки справа -->
+            <div class="right-buttons">
+                <button class="control-icon" id="bydBtn"
+                    style="background-image: url('images/nav_byds.png'); width: 25px; height: 25px; background-color: transparent; border: none;"></button>
+                <button class="control-icon" id="settingsBtn"
+                    style="background-image: url('images/nav_seetings.png'); width: 25px; height: 25px; margin-left: 20px; background-color: transparent; border: none;"></button>
+            </div>
+        </div>
+
+
+
+
+        <!-- Окно настроек -->
+        <div id="settingsModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Настройки</h2>
+                    <span class="close" id="closeSettings">&times;</span>
+                </div>
+                <!-- Вкладки -->
+                <div class="tab-navigation">
+                    <button class="tab-button active" data-tab="wallpaper">Обои</button>
+                    <button class="tab-button" data-tab="components">Виджеты</button>
+                    <button class="tab-button" data-tab="apps">Система</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Вкладка «Обои» -->
+                    <div class="tab-content" id="wallpaper-tab">
+                        <div class="setting-item">
+                            <label>Смена обоев</label>
+                            <input type="checkbox" id="wallpaperCarouselCheckbox"
+                                class="setting-checkbox">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Случайные из памяти</label>
+                            <input type="checkbox" id="randomModeCheckbox" class="setting-checkbox">
+                        </div>
+                        <div class="setting-item">
+                            <label>Выбранные из памяти</label>
+                            <input type="checkbox" id="specifiedModeCheckbox" class="setting-checkbox">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>HD-обои</label>
+                            <input type="checkbox" id="category36" class="category-checkbox" data-category-id="36">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Модели</label>
+                            <input type="checkbox" id="category6" class="category-checkbox" data-category-id="6">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Романтика</label>
+                            <input type="checkbox" id="category30" class="category-checkbox" data-category-id="30">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Пейзажи</label>
+                            <input type="checkbox" id="category9" class="category-checkbox" data-category-id="9">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Свежий стиль</label>
+                            <input type="checkbox" id="category15" class="category-checkbox" data-category-id="15">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Аниме и мультфильмы</label>
+                            <input type="checkbox" id="category26" class="category-checkbox" data-category-id="26">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Звёзды</label>
+                            <input type="checkbox" id="category11" class="category-checkbox" data-category-id="11">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Милые животные</label>
+                            <input type="checkbox" id="category14" class="category-checkbox" data-category-id="14">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Игры</label>
+                            <input type="checkbox" id="category5" class="category-checkbox" data-category-id="5">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Автомобили</label>
+                            <input type="checkbox" id="category12" class="category-checkbox" data-category-id="12">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Крутой стиль</label>
+                            <input type="checkbox" id="category10" class="category-checkbox" data-category-id="10">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Военная тематика</label>
+                            <input type="checkbox" id="category22" class="category-checkbox" data-category-id="22">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Спорт</label>
+                            <input type="checkbox" id="category16" class="category-checkbox" data-category-id="16">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Текстуры</label>
+                            <input type="checkbox" id="category32" class="category-checkbox" data-category-id="32">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Надписи</label>
+                            <input type="checkbox" id="category35" class="category-checkbox" data-category-id="35">
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Обои дня</label>
+                            <input type="checkbox" id="category1" class="category-checkbox" data-category-id="1">
+                        </div>
+
+
+
+                        <div class="setting-item">
+                            <label>Интервал смены (сек)</label>
+                            <input type="number" id="switchIntervalInput" class="setting-input" min="5"
+                                max="300" value="15">
+                        </div>
+                    </div>
+
+
+                    <!-- Вкладка «Виджеты» -->
+                    <div class="tab-content" id="components-tab">
+                        <div class="setting-item">
+                            <label>Музыка</label>
+                            <input type="checkbox" id="musicComponentCheckbox" class="setting-checkbox">
+                        </div>
+                        <div class="setting-item">
+                            <label>Карта</label>
+                            <input type="checkbox" id="mapComponentCheckbox" class="setting-checkbox">
+                        </div>
+                        <div class="setting-item">
+                            <label>Приложения</label>
+                            <input type="checkbox" id="appComponentCheckbox" class="setting-checkbox">
+                        </div>
+                        <div class="setting-item">
+                            <label>Давление в шинах</label>
+                            <input type="checkbox" id="tirePressureComponentCheckbox"
+                                class="setting-checkbox">
+                        </div>
+                        <div class="setting-item">
+                            <label>Погода</label>
+                            <input type="checkbox" id="weatherComponentCheckbox"
+                                class="setting-checkbox">
+                        </div>
+                    </div>
+
+                    <!-- Вкладка «Система» -->
+                    <div class="tab-content" id="apps-tab">
+                        <div class="setting-item">
+                            <label>Автозапуск рабочего стола</label>
+                            <input type="checkbox" id="bydAutoStartCheckbox" class="setting-checkbox">
+                        </div>
+                        <div class="setting-item">
+                            <label>Приветствие при запуске</label>
+                            <input type="checkbox" id="bootGreetingCheckbox" class="setting-checkbox">
+                        </div>
+                        <!-- Кнопка перезапуска приложения -->
+                        <div class="setting-item">
+                            <label>Управление приложением</label>
+                            <button class="setting-button" id="restartAppBtn">Перезапустить</button>
+                        </div>
+                        <div class="setting-item">
+                            <label>Настройки приложения</label>
+                            <button class="setting-button" id="setDefaultDesktopBtn">Рабочий стол по умолчанию</button>
+                        </div>
+                        <div class="setting-item">
+                            <label>Авторизация</label>
+                            <button class="setting-button" id="adbAuthorizationBtn">Запросить ADB</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Окно списка приложений -->
+        <div id="appsModal" class="modal">
+            <div class="apps-modal-content">
+                <div class="apps-modal-header">
+                    <h2>Все приложения</h2>
+                    <span class="close" id="closeApps">&times;</span>
+                </div>
+                <div class="apps-modal-body">
+                    <!-- Строка поиска -->
+                    <div class="search-container">
+                        <input type="text" id="appSearch" placeholder="Поиск приложений...">
+                    </div>
+
+                    <!-- Содержимое списка приложений -->
+                    <div class="apps-content">
+                        <!-- Буквенная навигация -->
+                        <div class="alphabet-nav">
+                            <ul id="alphabetList">
+                                <!-- Буквы создаются через JavaScript -->
+                            </ul>
+                        </div>
+
+                        <!-- Список приложений -->
+                        <div class="apps-list-container">
+                            <div id="appsList">
+                                <!-- Список приложений создаётся через JavaScript -->
+                            </div>
+                            <!-- Индикатор загрузки -->
+                            <div id="appsLoading"
+                                style="display: none; text-align: center; padding: 15px; color: #aaa;">
+                                <div style="font-size: 14px; margin-bottom: 8px;">Загрузка...</div>
+                                <div class="loading-spinner"
+                                    style="border: 3px solid #333; border-top: 3px solid #007bff; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; margin: 0 auto;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Стиль анимации загрузки -->
+    <style>
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Стиль анимации вращения */
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .rotate-animation {
+            animation: rotate 2s linear infinite;
+        }
+    </style>
+
+</body>
+
+</html>
